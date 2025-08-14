@@ -1,0 +1,17 @@
+{
+  "enabled": true,
+  "name": "Terraform Format",
+  "description": "Automatically runs terraform fmt when .tf or .tfvars files are saved to ensure consistent formatting",
+  "version": "1",
+  "when": {
+    "type": "fileEdited",
+    "patterns": [
+      "**/*.tf",
+      "**/*.tfvars"
+    ]
+  },
+  "then": {
+    "type": "askAgent",
+    "prompt": "Run `terraform fmt` to format the Terraform files that were just modified. This will ensure consistent formatting across all .tf and .tfvars files in the workspace."
+  }
+}

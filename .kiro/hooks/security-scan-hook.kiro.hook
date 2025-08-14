@@ -1,0 +1,35 @@
+{
+  "enabled": true,
+  "name": "Security Vulnerability Scanner",
+  "description": "Automatically reviews changed files for potential security issues including API keys, credentials, private keys, hardcoded secrets, and other sensitive data exposures",
+  "version": "1",
+  "when": {
+    "type": "fileEdited",
+    "patterns": [
+      "*.tf",
+      "*.tfvars",
+      "*.json",
+      "*.yaml",
+      "*.yml",
+      "*.py",
+      "*.js",
+      "*.ts",
+      "*.go",
+      "*.java",
+      "*.rb",
+      "*.php",
+      "*.sh",
+      "*.env",
+      "*.config",
+      "*.conf",
+      "*.ini",
+      "*.properties",
+      "*.xml",
+      "*.md"
+    ]
+  },
+  "then": {
+    "type": "askAgent",
+    "prompt": "Review the changed files for potential security issues. For each file, scan for:\n\n1. **Credentials & Secrets:**\n   - API keys, tokens, or access keys\n   - Private keys or certificates\n   - Encryption keys or secrets\n   - Authentication tokens or session IDs\n   - Passwords or secrets in configuration files\n   - Database connection strings with credentials\n\n2. **Sensitive Data Exposure:**\n   - IP addresses containing sensitive information\n   - Hardcoded internal URLs or endpoints\n   - Email addresses or personal information\n   - Internal system paths or configurations\n\n3. **Terraform-Specific Security Issues:**\n   - Hardcoded sensitive values in .tf files\n   - Unencrypted sensitive variables\n   - Missing sensitive = true flags\n   - Exposed secrets in outputs\n   - Insecure resource configurations\n\nFor each security issue found, provide:\n1. **Risk Assessment:** Highlight the specific security risk and potential impact\n2. **Secure Alternative:** Suggest a secure approach (e.g., use AWS Secrets Manager, environment variables, or Terraform sensitive variables)\n3. **Best Practices:** Recommend security best practices and remediation steps\n4. **Code Examples:** Provide secure code examples where applicable\n\nFocus on actionable recommendations that align with infrastructure-as-code security best practices."
+  }
+}

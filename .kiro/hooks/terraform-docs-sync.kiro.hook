@@ -1,0 +1,18 @@
+{
+  "enabled": true,
+  "name": "Terraform Documentation Sync",
+  "description": "Monitors all Terraform source files and automatically updates documentation in README.md when infrastructure code changes",
+  "version": "1",
+  "when": {
+    "type": "fileEdited",
+    "patterns": [
+      "*.tf",
+      "*.tfvars",
+      "terraform.tfvars.example"
+    ]
+  },
+  "then": {
+    "type": "askAgent",
+    "prompt": "The Terraform infrastructure files have been modified. Please review the changes and update the README.md file to reflect any new resources, variables, outputs, or architectural changes. Focus on keeping the documentation accurate and up-to-date with the current infrastructure configuration. Include any new services, security groups, or deployment patterns that have been added or modified."
+  }
+}

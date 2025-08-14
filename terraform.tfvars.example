@@ -1,0 +1,27 @@
+# Project Configuration
+project_name = "my-terraform-project"
+primary_region = "ap-east-2"
+
+# Environment Configuration
+env_vars = {
+  env_name = "development"
+  env_type = "dev"
+}
+
+# Sensitive Configuration (DO NOT commit actual values)
+secrets = {
+  database_password = "change-me-secure-password"
+}
+
+# Optional: GitHub Integration
+github_org = "your-github-organization"
+github_token = "ghp_your_github_token_here"
+
+# Optional: Cloudflare Integration
+cloudflare_api_token = "your_cloudflare_api_token_here"
+
+# Example Production Values (uncomment and modify):
+# env_vars = {
+#   env_name = "production"
+#   env_type = "prod"
+# }
