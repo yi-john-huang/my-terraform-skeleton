@@ -2,6 +2,8 @@
 *.tfstate
 *.tfstate.*
 *.tfvars
+!*.tfvars.template
+!*.tfvars.example
 *.tfvars.json
 .terraform/
 .terraform.lock.hcl
@@ -19,7 +21,11 @@ logs/
 terraform.rc
 
 # Sensitive files
-secrets/
+secrets/**/*
+!secrets/**/
+!secrets/**/*.template  
+!secrets/**/*.example
+!secrets/**/README.md
 credentials/
 private-keys/
 certs/
@@ -81,6 +87,8 @@ __pycache__/
 env/
 venv/
 .env
+!.env.template
+!.env.example
 
 # Backup files
 *.backup
