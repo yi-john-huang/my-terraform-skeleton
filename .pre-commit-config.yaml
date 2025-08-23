@@ -1,0 +1,84 @@
+# Pre-commit hooks configuration for credential protection
+repos:
+  # Terraform formatting and validation
+  - repo: https://github.com/antonbabenko/pre-commit-terraform
+    rev: v1.88.4
+    hooks:
+      - id: terraform_fmt
+      - id: terraform_validate
+      - id: terraform_tflint
+        args:
+          - --args=--config=__GIT_WORKING_DIR__/.tflint.hcl
+      - id: terraform_docs
+        args:
+          - --hook-config=--path-to-file=README.md
+          - --hook-config=--add-to-existing-file=true
+          - --hook-config=--create-file-if-not-exist=true
+
+  # Secret detection
+  - repo: https://github.com/Yelp/detect-secrets
+    rev: v1.4.0
+    hooks:
+      - id: detect-secrets
+        args: ['--baseline', '.secrets.baseline']
+        exclude: |
+          (?x)^(
+            .*\.template$|
+            .*\.example$|
+            .*\.sample$|
+            secrets/.*\.template$|
+            \.secrets\.baseline$
+          )$
+
+  # TruffleHog for additional secret scanning
+  - repo: https://github.com/trufflesecurity/trufflehog
+    rev: v3.63.2
+    hooks:
+      - id: trufflehog
+        name: TruffleHog
+        description: Detect secrets in your data.
+        entry: bash -c 'trufflehog git file://. --since-commit HEAD --only-verified --fail'
+        language: system
+        stages: ["commit", "push"]
+
+  # AWS credential scanning
+  - repo: local
+    hooks:
+      - id: aws-credentials-check
+        name: AWS Credentials Check
+        description: Check for AWS credentials in files
+        entry: bash -c 'if grep -r "AKIA[0-9A-Z]\\{16\\}" --include="*.tf" --include="*.tfvars" --include="*.json" --include="*.yml" --include="*.yaml" --exclude-dir=".git" .; then echo "AWS Access Key found!"; exit 1; fi'
+        language: system
+        pass_filenames: false
+        
+      - id: secret-placeholder-check
+        name: Secret Placeholder Check
+        description: Ensure no placeholder values are committed
+        entry: bash -c 'if grep -r "PLACEHOLDER_\\|CHANGE_THIS" --include="*.tf" --include="*.tfvars" --include="*.env" --exclude="*.template" --exclude="*.example" --exclude-dir=".git" .; then echo "Placeholder values found in non-template files!"; exit 1; fi'
+        language: system
+        pass_filenames: false
+
+      - id: terraform-tfvars-check
+        name: Terraform tfvars Check
+        description: Prevent committing actual terraform.tfvars files
+        entry: bash -c 'if find . -name "terraform.tfvars" -not -name "*.template" -not -name "*.example" | grep -q .; then echo "terraform.tfvars file found! Use terraform.tfvars.template instead."; exit 1; fi'
+        language: system
+        pass_filenames: false
+
+      - id: env-file-check
+        name: Environment File Check
+        description: Prevent committing actual .env files
+        entry: bash -c 'if find . -name ".env" -not -name "*.template" -not -name "*.example" | grep -q .; then echo ".env file found! Use .env.template instead."; exit 1; fi'
+        language: system
+        pass_filenames: false
+
+  # File permissions check
+  - repo: local
+    hooks:
+      - id: secrets-permissions-check
+        name: Secrets Directory Permissions Check
+        description: Ensure secrets directory has correct permissions
+        entry: bash -c './scripts/validate-credentials.sh'
+        language: system
+        pass_filenames: false
+        always_run: true
