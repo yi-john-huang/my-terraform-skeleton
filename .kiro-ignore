@@ -1,0 +1,67 @@
+# Sensitive credential files
+*.tfvars
+*.tfvars.json
+.env
+.env.*
+!.env.example
+!.env.template
+
+# AWS credentials
+.aws/credentials
+.aws/config
+aws-credentials.json
+**/aws-credentials*
+
+# Cloud provider credentials  
+.gcp/service-account.json
+**/gcp-*
+azure-credentials.json
+**/azure-*
+
+# API tokens and keys
+github-token.txt
+cloudflare-api-token.txt
+**/api-keys/**
+**/*-token*
+**/*-key*
+**/*-secret*
+
+# Secrets directories
+secrets/
+private-keys/
+credentials/
+certs/
+
+# Certificate files
+*.pem
+*.key
+*.crt
+*.p12
+*.pfx
+*.jks
+
+# Terraform sensitive files
+*.tfstate
+*.tfstate.*
+.terraform/
+plans/
+
+# SSH keys
+id_rsa
+id_ed25519
+id_ecdsa
+*.ppk
+
+# Database credentials
+database.env
+db-password.txt
+
+# Local configuration overrides
+local.tf
+*_local.tf
+terraform.tfvars.local
+
+# Backup files that might contain secrets
+*.backup
+*.bak
+credentials.*.backup

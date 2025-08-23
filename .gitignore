@@ -20,9 +20,32 @@ terraform.rc
 
 # Sensitive files
 secrets/
+credentials/
+private-keys/
+certs/
 *.pem
 *.key
 *.crt
+*.p12
+*.pfx
+*.jks
+
+# API tokens and credentials
+github-token*
+cloudflare-api-token*
+**/api-keys/**
+**/*-token*
+**/*-key*
+**/*-secret*
+database.env
+db-password*
+aws-credentials*
+
+# SSH keys
+id_rsa*
+id_ed25519*
+id_ecdsa*
+*.ppk
 
 # IDE/Editor files
 .vscode/
